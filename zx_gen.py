@@ -40,7 +40,7 @@ GEN_UA_UNITY = f"UnityPlayer/{GEN_UVER} (UnityWebRequest/1.0, libcurl/8.5.0-DEV)
 GEN_RELEASE_VER = "OB56"
 GEN_APP_VER = "1.135.3"
 GEN_APP_VER_CODE = "2019121489"
-GEN_MAX_CONCURRENCY = 2
+GEN_MAX_CONCURRENCY = 1
 
 GEN_HKEY = "2ee44819e9b4598845141067b281621874d0d5d7af9d8f7e00c1e54715b7d1e3"
 GEN_AKEY = GEN_HKEY.encode("utf-8")
@@ -93,12 +93,155 @@ CLIENTBP_SERVERS: Dict[str, List[str]] = {
     "SAC": ["https://client.us.freefiremobile.com", "https://clientbp.ppmainecoonghj.com"],
 }
 
-DEVICE_SPECS = [
-    ("samsung SM-A155F", "ARM64 FP ASIMD AES | 2200 | 8", "Mali-G57 MC2", 1610, 720, "390", 5600),
-    ("samsung SM-A525F", "ARM64 FP ASIMD AES | 2300 | 8", "Adreno (TM) 618", 1610, 720, "405", 6144),
-    ("Redmi Note 11", "ARM64 FP ASIMD AES | 2400 | 8", "Adreno (TM) 610", 1610, 720, "409", 6144),
-    ("realme RMX3630", "ARM64 FP ASIMD AES | 2200 | 8", "Mali-G57 MC2", 1610, 720, "400", 6144),
-    ("vivo V2149", "ARM64 FP ASIMD AES | 2200 | 8", "Mali-G57 MC2", 1610, 720, "400", 6144),
+# Every entry is a REAL device: screen size / dpi / cpu / gpu / android version
+# all match each other. Mixing those (e.g. a "Redmi Note 11" that reports the
+# screen + GPU of a Samsung) is a dead giveaway to the anti-cheat and gets
+# accounts banned the moment they are created.
+DEVICE_SPECS: List[Dict[str, Any]] = [
+    {
+        "model": "samsung SM-A155F", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1610, "dpi": "390", "ram": 5600,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "samsung SM-A525F", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2300 | 8", "gpu": "Adreno (TM) 618",
+        "w": 720, "h": 1610, "dpi": "405", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "Redmi Note 11", "brand": "Xiaomi",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Adreno (TM) 610",
+        "w": 720, "h": 1610, "dpi": "409", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TQ3A.230805.001)", "android": "13",
+    },
+    {
+        "model": "realme RMX3630", "brand": "realme",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1610, "dpi": "400", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TQ3A.230805.001)", "android": "13",
+    },
+    {
+        "model": "vivo V2149", "brand": "vivo",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1610, "dpi": "400", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "samsung SM-A057F", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1600, "dpi": "393", "ram": 5600,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "samsung SM-A546E", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2600 | 8", "gpu": "Mali-G68 MC4",
+        "w": 1080, "h": 2340, "dpi": "405", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "samsung SM-G990B", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2800 | 8", "gpu": "Adreno (TM) 650",
+        "w": 1080, "h": 2400, "dpi": "405", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "samsung SM-M156B", "brand": "samsung",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G68 MC4",
+        "w": 1080, "h": 2340, "dpi": "396", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "POCO M4 Pro", "brand": "Xiaomi",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G57 MC2",
+        "w": 1080, "h": 2400, "dpi": "409", "ram": 8192,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "POCO X5 Pro 5G", "brand": "Xiaomi",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Adreno (TM) 642L",
+        "w": 1080, "h": 2400, "dpi": "395", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "Xiaomi 2201117TY", "brand": "Xiaomi",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Adreno (TM) 610",
+        "w": 1080, "h": 2400, "dpi": "395", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TKQ1.221114.001)", "android": "13",
+    },
+    {
+        "model": "Redmi Note 12", "brand": "Xiaomi",
+        "cpu": "ARM64 FP ASIMD AES | 2000 | 8", "gpu": "Adreno (TM) 610",
+        "w": 1080, "h": 2400, "dpi": "409", "ram": 6144,
+        "os": "Android OS 14 / API-34 (UKQ1.230917.001)", "android": "14",
+    },
+    {
+        "model": "realme RMX3472", "brand": "realme",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G68 MC4",
+        "w": 1080, "h": 2412, "dpi": "409", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UKQ1.230917.001)", "android": "14",
+    },
+    {
+        "model": "realme RMX3834", "brand": "realme",
+        "cpu": "ARM64 FP ASIMD AES | 2000 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1600, "dpi": "390", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "vivo V2219", "brand": "vivo",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Adreno (TM) 642L",
+        "w": 1080, "h": 2400, "dpi": "405", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "vivo V2109", "brand": "vivo",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G57 MC2",
+        "w": 1080, "h": 2400, "dpi": "405", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "OPPO CPH2387", "brand": "OPPO",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1612, "dpi": "392", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "OPPO CPH2487", "brand": "OPPO",
+        "cpu": "ARM64 FP ASIMD AES | 2600 | 8", "gpu": "Adreno (TM) 642L",
+        "w": 1080, "h": 2412, "dpi": "409", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "TECNO KL4", "brand": "TECNO",
+        "cpu": "ARM64 FP ASIMD AES | 2200 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1612, "dpi": "390", "ram": 4096,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "Infinix X6827", "brand": "Infinix",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G57 MC2",
+        "w": 1080, "h": 2400, "dpi": "401", "ram": 6144,
+        "os": "Android OS 13 / API-33 (TP1A.220624.014)", "android": "13",
+    },
+    {
+        "model": "motorola moto g31", "brand": "motorola",
+        "cpu": "ARM64 FP ASIMD AES | 2000 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1600, "dpi": "404", "ram": 4096,
+        "os": "Android OS 12 / API-32 (S3RH32.20-61-2)", "android": "12",
+    },
+    {
+        "model": "OnePlus CPH2381", "brand": "OnePlus",
+        "cpu": "ARM64 FP ASIMD AES | 2400 | 8", "gpu": "Mali-G68 MC4",
+        "w": 1080, "h": 2400, "dpi": "402", "ram": 8192,
+        "os": "Android OS 14 / API-34 (UP1A.231005.007)", "android": "14",
+    },
+    {
+        "model": "Nokia G21", "brand": "Nokia",
+        "cpu": "ARM64 FP ASIMD AES | 1600 | 8", "gpu": "Mali-G57 MC2",
+        "w": 720, "h": 1600, "dpi": "400", "ram": 4096,
+        "os": "Android OS 12 / API-32 (S3RH32.20-61-2)", "android": "12",
+    },
 ]
 
 STYLISH_TAGS = [
@@ -154,6 +297,76 @@ def _deterministic_ip(seed: str, region: str) -> str:
         pairs = [(103, 108), (103, 230), (27, 147), (118, 179), (103, 145)]
     a, b = pairs[h[0] % len(pairs)]
     return f"{a}.{b}.{1 + (h[1] % 253)}.{2 + (h[2] % 251)}"
+
+
+# --------------------------------------------------------------------------- #
+# Region handling
+# --------------------------------------------------------------------------- #
+# Region is NOT picked at register time. The server geolocates the connection
+# and hands the account a default region (EUROPE for most VPS IPs) on the very
+# first MajorLogin. The only way to move a new account to the requested region
+# is the /ChooseRegion call right after login. The old code only called it when
+# the login response had no server url, which never happens -> every account
+# silently ended up in EUROPE no matter what region was requested.
+REGION_ALIASES: Dict[str, str] = {
+    "EUROPE": "EU", "EU": "EU", "EUP": "EU", "EUROPA": "EU",
+    "INDIA": "IND", "IND": "IND", "IN": "IND",
+    "BANGLADESH": "BD", "BD": "BD",
+    "INDONESIA": "ID", "ID": "ID",
+    "SINGAPORE": "SG", "SG": "SG",
+    "PAKISTAN": "PK", "PK": "PK",
+    "MIDDLEEAST": "ME", "ME": "ME",
+    "VIETNAM": "VN", "VN": "VN",
+    "THAILAND": "TH", "TH": "TH",
+    "BRAZIL": "BR", "BR": "BR",
+    "SOUTHAMERICA": "SAC", "SAC": "SAC",
+    "TAIWAN": "TW", "TW": "TW",
+    "CIS": "CIS", "RU": "CIS", "RUSSIA": "CIS",
+    "NA": "NA", "US": "NA", "USA": "NA", "NORTHAMERICA": "NA",
+}
+KNOWN_REGIONS = {"BD", "IND", "ID", "SG", "PK", "ME", "VN", "TH", "BR", "SAC", "TW", "CIS", "NA", "EU"}
+
+
+def _norm_region(value: Any) -> str:
+    s = str(value or "").strip().upper()
+    return REGION_ALIASES.get(s, s)
+
+
+def _detect_account_regions(tree: Any, jwt_token: str = "") -> set:
+    """Collect region tokens the server echoed back for this account."""
+    found: set = set()
+
+    def _walk(v: Any, depth: int = 0) -> None:
+        if depth > 6:
+            return
+        if isinstance(v, str):
+            raw = v.strip()
+            if 2 <= len(raw) <= 12:
+                norm = _norm_region(raw)
+                if norm in KNOWN_REGIONS:
+                    found.add(norm)
+        elif isinstance(v, dict):
+            for vv in v.values():
+                _walk(vv, depth + 1)
+        elif isinstance(v, (list, tuple, set)):
+            for vv in v:
+                _walk(vv, depth + 1)
+
+    if tree:
+        _walk(tree)
+    if jwt_token:
+        try:
+            part = jwt_token.split(".")[1]
+            payload = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)).decode("utf-8"))
+            if isinstance(payload, dict):
+                for k, v in payload.items():
+                    if "region" in str(k).lower() or "country" in str(k).lower():
+                        norm = _norm_region(v)
+                        if norm in KNOWN_REGIONS:
+                            found.add(norm)
+        except Exception:
+            pass
+    return found
 
 
 def _random_name(prefix: str = "ZX") -> str:
@@ -517,7 +730,20 @@ def build_ob56_login_fields(
     city: str = "",
     state: str = "",
     model: str = "samsung SM-S908E",
+    android_id: str = "",
+    device: Optional[Dict[str, Any]] = None,
 ) -> Dict[int, Any]:
+    dv: Dict[str, Any] = device or {}
+    dev_w = int(dv.get("w") or 1280)
+    dev_h = int(dv.get("h") or 720)
+    dev_dpi = str(dv.get("dpi") or "240")
+    dev_cpu = str(dv.get("cpu") or "ARMv7 VFPv3 NEON | 2000 | 2")
+    dev_gpu = str(dv.get("gpu") or "Adreno (TM) 540")
+    dev_os = str(dv.get("os") or "Android OS 9 / API-28 (TP1A.220624.014/S908EXXS2BWA2)")
+    dev_mem = int(dv.get("ram") or 2998)
+    dev_model = str(dv.get("model") or model)
+    dev_aid = android_id or dev_uuid
+    gl_str = "OpenGL ES 3.2 V@0676.0 (GIT@7e929d3b1d, I58c1fb9f6b) (Date:09/25/24)"
     is_ind = reg_upper in ("IND", "IN")
     if is_ind:
         lib_path = "/data/app/~~OlJmIW-Yzl-44x2WnJP4Nw==/com.garena.game.ffi-_eDk_pQQMiFk1YUeqwJBvQ==/lib/arm64"
@@ -529,30 +755,30 @@ def build_ob56_login_fields(
         hotfix_106 = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|6a424c8e961f5b2ca2bb70259b5a2685"
 
     if variant.startswith("OB56_BAK"):
-        sign107 = vercfg_sign if (vercfg_sign and variant.endswith("_LIVE")) else "1.108e74e66cea27d2"
+        sign107 = vercfg_sign or "1.108e74e66cea27d2"
         fields: Dict[int, Any] = {
             3: sync_str,
             4: "free fire",
             5: 1,
             7: ver or GEN_APP_VER,
-            8: "Android OS 13 / API-33 (TP1A.220624.014)",
+            8: dev_os,
             9: "Handheld",
             10: "WIFI",
             11: "WIFI",
-            12: 1610,
-            13: 720,
-            14: "272",
-            15: "ARM64 FP ASIMD AES | 5606 | 8",
-            16: 7659,
-            17: "Adreno (TM) 610",
-            18: "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)",
-            19: f"Google|{dev_uuid}",
+            12: dev_h,
+            13: dev_w,
+            14: dev_dpi,
+            15: dev_cpu,
+            16: dev_mem,
+            17: dev_gpu,
+            18: gl_str,
+            19: f"Google|{dev_aid}",
             20: stable_ip,
             21: "en",
             22: open_id,
             23: "4",
             24: "Handheld",
-            25: model,
+            25: dev_model,
             26: "IND" if is_ind else reg_upper,
             29: access_token,
             30: 1,
@@ -599,30 +825,30 @@ def build_ob56_login_fields(
             fields[103] = 1
         return fields
 
-    sign107 = vercfg_sign if (vercfg_sign and variant == "OB56_LIVE") else "1.d730388340c30660"
+    sign107 = vercfg_sign or "1.d730388340c30660"
     fields = {
         3: sync_str,
         4: "free fire",
         5: 1,
         7: ver or GEN_APP_VER,
-        8: "Android OS 9 / API-28 (TP1A.220624.014/S908EXXS2BWA2)",
+        8: dev_os,
         9: "Handheld",
         10: "AT&T",
         11: "WIFI",
-        12: 1280,
-        13: 720,
-        14: "240",
-        15: "ARMv7 VFPv3 NEON | 2000 | 2",
-        16: 2998,
-        17: "Adreno (TM) 540",
-        18: "OpenGL ES 3.2 (4.5.0 NVIDIA 560.94)",
-        19: f"Google|{dev_uuid}",
+        12: dev_h,
+        13: dev_w,
+        14: dev_dpi,
+        15: dev_cpu,
+        16: dev_mem,
+        17: dev_gpu,
+        18: gl_str,
+        19: f"Google|{dev_aid}",
         20: stable_ip,
         21: "en",
         22: open_id,
         23: "4",
         24: "Handheld",
-        25: "samsung SM-S908E",
+        25: dev_model,
         26: "IND" if is_ind else reg_upper,
         29: access_token,
         30: 1,
@@ -735,13 +961,48 @@ async def _apply_newbie_onboarding(
     return {"roles_ok": r1, "banner_ok": b1 and b2}
 
 
+_IP_CACHE: Dict[str, str] = {}
+
+
+def _proxy_host_ip(proxy: Optional[str]) -> str:
+    if not proxy:
+        return ""
+    m = re.search(r"(?:@|//)?(\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?/?$", proxy)
+    return m.group(1) if m else ""
+
+
+async def _resolve_egress_ip(session: aiohttp.ClientSession, proxy: Optional[str]) -> str:
+    """Real IP our requests leave from (proxy IP or the server's own IP).
+
+    The login packet carries a client_ip field. The old code filled it with a
+    random made-up Indian address while the connection came from a datacenter
+    IP - the mismatch is one of the fastest ways to get an instant ban."""
+    key = proxy or "__direct__"
+    if key in _IP_CACHE:
+        return _IP_CACHE[key]
+    ip = _proxy_host_ip(proxy)
+    if not ip:
+        for url in ("https://api.ipify.org", "https://ipv4.icanhazip.com", "https://ifconfig.me/ip"):
+            try:
+                async with session.get(url, proxy=proxy, timeout=aiohttp.ClientTimeout(total=6)) as r:
+                    if r.status == 200:
+                        t = (await r.text()).strip()
+                        if re.match(r"^\d{1,3}(?:\.\d{1,3}){3}$", t):
+                            ip = t
+                            break
+            except Exception:
+                continue
+    _IP_CACHE[key] = ip
+    return ip
+
+
 async def _pace_direct() -> None:
     global _DIRECT_PACE_LOCK, _LAST_DIRECT_AT
     if _DIRECT_PACE_LOCK is None:
         _DIRECT_PACE_LOCK = asyncio.Lock()
     async with _DIRECT_PACE_LOCK:
         now = time.time()
-        gap = random.uniform(0.5, 1.6)
+        gap = random.uniform(6.0, 13.0)
         wait = (_LAST_DIRECT_AT + gap) - now
         if wait > 0:
             await asyncio.sleep(wait)
@@ -895,19 +1156,19 @@ async def generate_and_activate_one(
         lang = REGION_LANG.get(reg_upper, "en")
 
         seed = str(uuid.uuid4())
-        model, cpu, gpu, w, h, dpi, ram = random.choice(DEVICE_SPECS)
+        dev_spec = random.choice(DEVICE_SPECS)
+        model = dev_spec["model"]
         dev_uuid = _deterministic_uuid(f"dev:{seed}")
+        android_id = _rand_hex(16).lower()          # real ANDROID_ID: 16 hex chars, no dashes
         device_id = f"02-{dev_uuid}"
-        stable_ip = _deterministic_ip(seed, reg_upper)
+        stable_ip = _deterministic_ip(seed, reg_upper)   # fallback, swapped for the real egress IP below
 
-        gen_ua = f"GarenaMSDK/4.0.44({model};Android 13;{lang};{reg_upper};app {GEN_APP_VER} {GEN_APP_VER_CODE};)"
+        gen_ua = f"GarenaMSDK/4.0.44({model};Android {dev_spec.get('android', '13')};{lang};{reg_upper};app {GEN_APP_VER} {GEN_APP_VER_CODE};)"
         password = _rand_hex(16).upper()
         name = _random_name(name_prefix)
 
         proxy_candidates: List[Optional[str]] = []
         now_ts = time.time()
-        if now_ts >= _DIRECT_COOLDOWN_UNTIL or not proxies:
-            proxy_candidates.append(None)
         if proxies:
             total_px = len(proxies)
             fresh_px = [p for p in proxies if now_ts >= _BAD_PROXIES.get(p, 0.0)]
@@ -915,14 +1176,18 @@ async def generate_and_activate_one(
             t_pool = len(pool)
             for step in range(min(t_pool, 20)):
                 proxy_candidates.append(pool[(offset + step) % t_pool])
-        if None not in proxy_candidates:
-            proxy_candidates.append(None)
+        # direct is the LAST resort only - handful of accounts from one datacenter
+        # IP in a row is the fastest way to get the whole batch banned
+        proxy_candidates.append(None)
 
         uid = ""
         open_id = ""
         access_token = ""
         used_proxy: Optional[str] = None
         last_err = "init"
+
+        # small random pause so accounts never go out in a tight, machine-like cadence
+        await asyncio.sleep(random.uniform(0.6, 2.4))
 
         for px in proxy_candidates:
             if px is None:
@@ -939,7 +1204,7 @@ async def generate_and_activate_one(
                 code_r = res_reg.get("code") or res_reg.get("error") or ""
                 last_err = f"Reg {st_reg} {code_r or txt_reg[:32]}"
                 if px is None and (st_reg in (429, 403) or str(code_r) == "1006" or "too_many" in txt_reg.lower()):
-                    _DIRECT_COOLDOWN_UNTIL = time.time() + 25.0
+                    _DIRECT_COOLDOWN_UNTIL = time.time() + 60.0
                 elif px is not None and st_reg in (0, 403, 407, 429, 502, 503):
                     _BAD_PROXIES[px] = time.time() + 120.0
                 continue
@@ -973,30 +1238,34 @@ async def generate_and_activate_one(
 
         _log(f"UID {uid} created ({'PROXY' if used_proxy else 'DIRECT'}) -> activating OB56...", "\033[96m")
 
+        real_ip = await _resolve_egress_ip(session, used_proxy)
+        if real_ip:
+            stable_ip = real_ip
+
         _save_device_entry(uid, {
-            "unique_device_id": f"Google|{dev_uuid}",
-            "brand": model.split(" ")[0],
+            "unique_device_id": f"Google|{android_id}",
+            "brand": dev_spec.get("brand") or model.split(" ")[0],
             "model": model,
-            "gpu_renderer": gpu,
-            "system_software": "Android OS 13 / API-33 (TQ3A.230805.001)",
-            "screen_width": w,
-            "screen_height": h,
-            "screen_dpi": dpi,
-            "memory": ram,
-            "processor_details": cpu,
+            "gpu_renderer": dev_spec["gpu"],
+            "system_software": dev_spec["os"],
+            "screen_width": dev_spec["w"],
+            "screen_height": dev_spec["h"],
+            "screen_dpi": dev_spec["dpi"],
+            "memory": dev_spec["ram"],
+            "processor_details": dev_spec["cpu"],
             "client_ip": stable_ip,
         })
 
         live_rel, live_cv, live_su = live_vc
         live_sign = _VERCFG_SIGN_CACHE.get(reg_upper, "")
 
-        profiles = [
-            (live_rel, GEN_APP_VER, GEN_APP_VER_CODE, "OB56_EXACT"),
-        ]
-        if live_sign and live_sign != "1.d730388340c30660":
+        # the live app version + live vercfg signature must be tried FIRST - running
+        # a stale 1.135.3 client against the 1.135.8 servers is itself a flag
+        profiles: List[Tuple[str, str, str, str]] = []
+        if live_cv:
             profiles.append((live_rel, live_cv, GEN_APP_VER_CODE, "OB56_LIVE"))
-        if live_cv != GEN_APP_VER:
             profiles.append((live_rel, live_cv, GEN_APP_VER_CODE, "OB56_EXACT"))
+        profiles.append((live_rel, GEN_APP_VER, GEN_APP_VER_CODE, "OB56_EXACT"))
         profiles.append((live_rel, GEN_APP_VER, GEN_APP_VER_CODE, "OB56_BAK"))
 
         win_v = _WIN_VARIANT.get(reg_upper)
@@ -1084,6 +1353,7 @@ async def generate_and_activate_one(
                     dev_uuid, stable_ip, reg_upper, sync_str, open_id, access_token,
                     ver=act_ver, ver_code=act_ver_code, variant=variant,
                     vercfg_sign=live_sign, for_get_login=False, model=model,
+                    android_id=android_id, device=dev_spec,
                 )
                 login_payload = aes_encrypt_ob56(build_proto(login_fields))
 
@@ -1139,7 +1409,16 @@ async def generate_and_activate_one(
                 aes_buf, iv_buf = _extract_aes_key_iv(r1_raw)
                 server_time = t1.get(21) if isinstance(t1.get(21), int) else int(time.time())
 
-                if not raw_srv or not raw_srv.startswith("http"):
+                wanted_reg = _norm_region(reg_upper)
+                found_regs = _detect_account_regions(t1, jwt_token)
+
+                # The server assigns a region by itself from the connection's geo
+                # (a datacenter IP defaults to EUROPE). /ChooseRegion is the only call
+                # that moves a fresh account to the region we actually asked for, so it
+                # has to fire right here after the first MajorLogin - the old code only
+                # called it when the login response had no server url, which never
+                # happens, so every account was silently born in the wrong region.
+                if wanted_reg not in found_regs:
                     region_code = "RU" if reg_upper == "CIS" else reg_upper
                     try:
                         async with session.post(
@@ -1149,9 +1428,9 @@ async def generate_and_activate_one(
                             proxy=used_proxy,
                         ) as cr:
                             await cr.read()
-                    except Exception:
-                        pass
-                    await asyncio.sleep(0.5)
+                    except Exception as e:
+                        last_err = f"ChooseRegion {type(e).__name__}"
+                    await asyncio.sleep(0.6)
                     sync_ts2 = int(datetime.now(timezone.utc).timestamp())
                     sync_str2 = datetime.fromtimestamp(sync_ts2 + 21600, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
                     act_headers = {**act_headers, "X-GA-SV": str(sync_ts2)}
@@ -1159,6 +1438,7 @@ async def generate_and_activate_one(
                         dev_uuid, stable_ip, reg_upper, sync_str2, open_id, access_token,
                         ver=act_ver, ver_code=act_ver_code, variant=variant,
                         vercfg_sign=live_sign, for_get_login=False, model=model,
+                        android_id=android_id, device=dev_spec,
                     )))
                     try:
                         async with session.post(
@@ -1189,9 +1469,15 @@ async def generate_and_activate_one(
                             iv_buf = pair2[1]
                         if isinstance(t2.get(21), int):
                             server_time = t2[21]
+                        found_regs = _detect_account_regions(t2, jwt_token)
                     except Exception as e:
                         last_err = f"MajLogin2 {type(e).__name__}"
                         continue
+
+                if found_regs and wanted_reg not in found_regs:
+                    # never hand out an account that landed in another region
+                    last_err = f"Region {'/'.join(sorted(found_regs))} != {wanted_reg}"
+                    continue
 
                 if not account_id:
                     last_err = "MajLogin no account_id"
@@ -1218,6 +1504,7 @@ async def generate_and_activate_one(
                     ver=act_ver, ver_code=act_ver_code, variant=variant,
                     vercfg_sign=live_sign, for_get_login=True,
                     city=ml_city, state=ml_state, model=model,
+                    android_id=android_id, device=dev_spec,
                 )))
                 for c_url in client_candidates:
                     c_host = re.sub(r"^https?://", "", c_url).split("/")[0]
@@ -1252,6 +1539,8 @@ async def generate_and_activate_one(
                 return {
                     "name": real_nickname,
                     "region": reg_upper,
+                    "region_actual": "/".join(sorted(found_regs)) if found_regs else reg_upper,
+                    "region_ok": (wanted_reg in found_regs) if found_regs else True,
                     "uid": int(uid) if str(uid).isdigit() else uid,
                     "password": password,
                     "account_id": str(account_id),

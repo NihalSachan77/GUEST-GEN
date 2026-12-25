@@ -207,6 +207,7 @@ def _fmt_summary(job: Job, accounts, elapsed: float, cancelled: bool = False) ->
     lines = [
         f"{head}: {len(accounts)}/{job.count} account(s) · {job.region} · prefix {job.prefix}",
         f"Time: {elapsed:.0f}s",
+        f"Region verified {job.region}: {sum(1 for a in accounts if a.get('region_ok', True))}/{len(accounts)}",
     ]
     for i, acc in enumerate(accounts[:10], 1):
         uid = acc.get("uid", "?")
